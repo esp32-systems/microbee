@@ -4,7 +4,7 @@
 #
 #       Name :      machine.py
 #       Purpose :   What belongs to the MicroBee in control.py.
-#       Date :      27th December 2026
+#       Date :      28th December 2026
 #       Author :    Paul Robson (paul@robsons.org.uk) and claude.ai
 #
 # *******************************************************************************************
@@ -20,19 +20,19 @@ from control import *
 NAME = "the MicroBee"
 GREETING = "MICROBEECONTROL"
 ROMS = "microbee"
-HAS = "turbo sound network profile regs load type joy"
-FRAME_RATE = 60
+HAS = "turbo sound network profile regs load type start try"
+START_WORD = "START"
+START_DIRECTORY = "microbee"
+FRAME_RATE = 49
 REGISTERS = [ "AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","IFF" ]
 FLAGS = ("AF","SZ5H3PNC")
-JOYSTICK = { "up":1,"down":2,"left":4,"right":8,"fire":16 }
-PLAYERS = {}
 DRIVES = { "0":"0","1":"1","2":"2","3":"3","tape":"4" }
-MODELS = { "4":["0"],"3":["1"],"1":["2","0"],"1later":["2","1"],"1level1":["2","2"] }
+MODELS = [ "16k","32k","pc85","pc85b","ppc85","64k","128k","128p","256tc" ]         # In microbee_module.h's order
 
-@Command("reset [4 | 3 | 1 | 1later | 1level1]","turn it off and on, perhaps as another model",words = (0,1))
+@Command("reset [" + " | ".join(MODELS) + "]","turn it off and on, perhaps as another model",words = (0,1))
 def ResetCommand(link,storage,words,args):
     if words and words[0] not in MODELS: raise ControlError("reset [" + " | ".join(MODELS) + "]")
-    link.Command("RESET",*(MODELS[words[0]] if words else []))
+    link.Command("RESET",*([ MODELS.index(words[0]) ] if words else []))
 
 @Command("resetkey","press the reset button","input")
 def ResetkeyCommand(link,storage,words,args):
@@ -42,6 +42,12 @@ def ResetkeyCommand(link,storage,words,args):
 def RewindCommand(link,storage,words,args):
     link.Command("REWIND")
 
-@Command("program <name>","load a /CMD file that is on the storage, and start it","media",words = (1,1))
-def ProgramCommand(link,storage,words,args):
-    link.Command("PROGRAM",Name(words[0]))
+@Command("screen","print what is on the screen, as text")
+def ScreenCommand(link,storage,words,args):
+    for line in bytes.fromhex(link.Command("SCREEN")).decode("ascii").split("\n"): print(line.rstrip())
+
+@Command("ports","print the model, ports 08 0A 0B 1C 50, and the 6545's registers")
+def PortsCommand(link,storage,words,args):
+    n = [ int(x,16) for x in link.Command("PORTS").split() ]
+    print(MODELS[n[0]]," ".join("{0}={1:02X}".format(p,v) for p,v in zip([ "08","0A","0B","1C","50" ],n[1:6])))
+    print("6545 "+" ".join("R{0}={1:02X}".format(i,v) for i,v in enumerate(n[6:])))

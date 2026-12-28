@@ -12,8 +12,8 @@
 //      Ctrl-Escape     Turn it off and on
 //      Ctrl-F12        Turbo
 //
-//      Typing, a tape's LOAD, and a program all wait until the machine is ready. That is some time after it is turned on, as nothing says
-//      so. A program is put in memory once BASIC has started, or it would clear it.
+//      Typing, a tape's LOAD, and a program all wait until the machine is ready. That is some time after it is turned on, and once
+//      it has finished with the disk, as nothing says so. A program is put in memory once BASIC has started, or it would clear it.
 //
 
 #include <stdlib.h>
@@ -27,7 +27,7 @@
 
 #define CTRL            (0x11)                                                      // Either
 #define READY_FRAMES    (100)                                                       // BASIC has started by now,
-#define DISK_FRAMES     (500)                                                       // or CP/M
+#define QUIET_FRAMES    (100)                                                       // or the disk is quiet, as CP/M has
 #define MOST_PROGRAM    (4 * 1024 * 1024)
 #define PAUSE_CODE      ('\x01')                                                    // In what is typed
 
@@ -36,7 +36,7 @@ static char *toType = NULL;                                                     
 static uint8_t *program = NULL;                                                     // To be started
 static char programName[FS_MAXFILENAMESIZE+1];
 static int programSize = 0;
-static int frames = 0,typeAt = -1,wait = 0;
+static int frames = 0,quiet = 0,typeAt = -1,wait = 0;
 
 static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {               // (This is in the keyboard's task.)
     if (!isDown || MENKey(code)) return;
@@ -70,7 +70,7 @@ void INPTypeWhenReady(const char *text) {
 void INPRestart(void) {
     free(toType);toType = NULL;
     free(program);program = NULL;
-    frames = wait = 0;
+    frames = quiet = wait = 0;
     BEEReset();
     KEYIgnoreDown();
 }
@@ -140,8 +140,8 @@ static void _Type(void) {
 }
 
 void INPFrame(void) {
-    const int ready = (bee.has & HAS_DISKS) ? DISK_FRAMES : READY_FRAMES;
-    if (++frames < ready && !(typeAt >= 0 && frames >= typeAt)) return;
+    quiet = FDCIsBusy(&bee.fdc) ? 0 : quiet + 1;
+    if ((++frames < READY_FRAMES || quiet < QUIET_FRAMES) && !(typeAt >= 0 && frames >= typeAt)) return;
     if (program != NULL) {
         if (!PRGLoadData(programName,program,programSize)) LOG("It isn't a program that this can run");
         free(program);program = NULL;
