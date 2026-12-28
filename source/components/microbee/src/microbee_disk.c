@@ -211,16 +211,21 @@ static void _MakeList(const LAYOUT *l,int track,int side,const uint8_t *data,SEC
 }
 
 /**
- * @brief      400K is 40 tracks of two sides, and 800K is 80. The numbers are DS40's and DS80's.
+ * @brief      400K is 40 tracks of two sides, and 800K is 80. The 400K ones number their sectors from 1, and have all of side 0, then all
+ *             of side 1. No 800K one has been seen, so what it has is a guess : both sides of each track, as others' emulators have.
  */
+static int _InIMG(const FDCDISK *d,int track,int side) {
+    return ((d->tracks == 40) ? side * d->tracks + track : track * 2 + side) * SECTORS * SECTOR_SIZE;
+}
+
 static bool _ReadIMG(FDCDISK *d,const uint8_t *file,int size,LAYOUT *l) {
     const int each = SECTORS * SECTOR_SIZE,tracks = size / each;
     if (size % each != 0 || (tracks != 80 && tracks != 160)) return false;
-    l->first = 1;l->later = 21;
+    l->first = 1;l->later = (tracks == 80) ? 1 : 21;
     if (!_Start(d,tracks / 2,2)) return false;
     for (int n = 0;n < tracks;n++) {
         SECTOR s[SECTORS];
-        _MakeList(l,n / 2,n % 2,file + n * each,s);
+        _MakeList(l,n / 2,n % 2,file + _InIMG(d,n / 2,n % 2),s);
         if (!_MakeTrack(d,n / 2,n % 2,s,SECTORS,false)) return false;
     }
     return true;
@@ -242,7 +247,7 @@ static bool _ReadIMG(FDCDISK *d,const uint8_t *file,int size,LAYOUT *l) {
 static bool _SaveTrack(FDCDISK *d,int32_t h,const LAYOUT *l,const uint8_t *header,int n) {
     static uint8_t list[HEADER];
     SECTOR has[MOST_SECTORS],s[MOST_SECTORS];
-    int ids[MOST_SECTORS],at = n * SECTORS * SECTOR_SIZE,wanted = SECTORS;
+    int ids[MOST_SECTORS],at = _InIMG(d,n / d->sides,n % d->sides),wanted = SECTORS;
     const int track = n / d->sides,side = n % d->sides,count = _ReadTrack(d,track,side,s,ids);
     if (l->kind == IMG) _MakeList(l,track,side,NULL,has);
     else {
