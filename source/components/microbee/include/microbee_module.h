@@ -162,6 +162,8 @@ void KEYReset(void);
 bool KEYIsAny(void);                                                                // Any of the first keyboard's
 bool KEYSeen(uint16_t address);                                                     // The 6545 has sent this : is that key down ?
 bool KEYHasNew(void);                                                               // The 256TC's : there is something to read
+uint8_t KEYReadStick(void);                                                         // Port A, if there is a joystick on it
+void KEYSetStick(int bits);                                                         // As if it had moved : 1 up, 2 down, 4 left, 8 right, 16 fire
 uint8_t KEYReadNew(void);
 //      microbee_program.c
 bool PRGLoadData(const char *name,const uint8_t *data,int size);                    // .mwb .bee .com .bin : into memory, and start it

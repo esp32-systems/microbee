@@ -32,7 +32,7 @@ static int quiet = 0;
 
 static char *_Name(void) {
     static char name[40];
-    snprintf(name,sizeof(name),DIRECTORY "/clock-%s.bin",MODOption(bee.model));
+    snprintf(name,sizeof(name),DIRECTORY "/clock-%s.rtc",MODOption(bee.model));
     return name;
 }
 

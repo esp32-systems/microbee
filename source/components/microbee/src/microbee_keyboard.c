@@ -185,7 +185,8 @@ static bool isOld[KEYS];                                                        
 void KEYIgnoreDown(void) { for (int i = 0;i < KEYS;i++) isOld[i] = KBDIsUSBKeyDown(i); }
 
 enum { PAD_UP = 1,PAD_DOWN = 2,PAD_LEFT = 4,PAD_RIGHT = 8,PAD_FIRE = 16 };
-static int pad = 0;                                                                 // The first gamepad : the arrows, and the space bar
+static int pad = 0;                                                                 // The first gamepad : the arrows and the space bar, and the joystick
+static int stick = 0;                                                               // From KEYSetStick
 
 static bool _IsDown(int key) {
     static const uint8_t pads[5] = { KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_SPACE };
@@ -201,6 +202,12 @@ static void _ReadPad(void) {
     pad = ((y < -DEAD) ? PAD_UP : 0) | ((y > DEAD) ? PAD_DOWN : 0) | ((x < -DEAD) ? PAD_LEFT : 0) | ((x > DEAD) ? PAD_RIGHT : 0) |
           ((p->a || p->b || p->x || p->y) ? PAD_FIRE : 0);
 }
+
+/**
+ * @brief      The joystick, on the parallel port. Each line is low when it is on : bits 0 to 3 up, down, left and right, and 7 to fire.
+ */
+uint8_t KEYReadStick(void) { const int all = pad | stick;return ~((all & 15) | ((all & PAD_FIRE) ? 0x80 : 0)); }
+void KEYSetStick(int bits) { stick = bits; }
 
 /**
  * @brief      The 256TC's : put what has changed in its queue.

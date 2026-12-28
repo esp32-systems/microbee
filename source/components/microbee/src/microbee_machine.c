@@ -247,7 +247,7 @@ static inline uint8_t _Decode(uint8_t p) {
 static uint8_t KEEPINRAM(_In)(uint16_t port) {
     const uint8_t p = _Decode(port);
     switch (p) {
-        case 0x00:  return PIORead(&bee.pio,PIO_A);
+        case 0x00:  PIOInput(&bee.pio,PIO_A,KEYReadStick());return PIORead(&bee.pio,PIO_A);
         case 0x02:  _SetLines(TAPRead(BEENow()));return PIORead(&bee.pio,PIO_B);
         case 0x07:  if (bee.has & HAS_CLOCK) return RTCRead(&bee.rtc,_Seconds());
                     break;

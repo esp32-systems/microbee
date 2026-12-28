@@ -20,7 +20,8 @@ from control import *
 NAME = "the MicroBee"
 GREETING = "MICROBEECONTROL"
 ROMS = "microbee"
-HAS = "turbo sound network profile regs load type start try"
+HAS = "turbo sound network profile regs load type start try joy"
+PLAYERS = {}
 START_WORD = "START"
 START_DIRECTORY = "microbee"
 FRAME_RATE = 49

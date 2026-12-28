@@ -38,6 +38,7 @@
 //      REWIND
 //      START <name>                A disk, a tape or a program that is on the storage
 //      TYPE <text>                 Type it
+//      JOYSTICK <bits>             1 up, 2 down, 4 left, 8 right, 16 fire
 //      SCREEN                      OK <text> : a line for each row, as well as it can be read
 //      PORTS                       OK <model> <08> <0A> <0B> <1C> <50>, then the 6545's 18 registers
 //      DISK <drive> [<name>]       OK <name> : what is in a drive (0 to 3, or 4 for the tape), or put one in,
@@ -361,6 +362,13 @@ static void _Start(void) {
     if (!_Name(1,name) || !INPStartFile(name)) _Error("it can't be started",0); else _Reply("OK");
 }
 
+static void _Joystick(void) {
+    uint32_t bits;
+    if (!_Number(1,&bits)) { _Error("no bits",0);return; }
+    KEYSetStick(bits);
+    _Reply("OK");
+}
+
 static void _Screen(void) {
     char text[VID_COLUMNS + 2];
     _Reply("OK ");
@@ -528,6 +536,7 @@ static void _Execute(void) {
     else if (strcmp(word,"POKE") == 0) _Poke();
     else if (strcmp(word,"SOUND") == 0) _Sound();
     else if (strcmp(word,"TYPE") == 0) _Type();
+    else if (strcmp(word,"JOYSTICK") == 0) _Joystick();
     else if (strcmp(word,"SCREEN") == 0) _Screen();
     else if (strcmp(word,"PORTS") == 0) _Ports();
     else if (strcmp(word,"REWIND") == 0) { TAPRewind();_Reply("OK"); }
