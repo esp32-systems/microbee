@@ -67,9 +67,30 @@ static void _Pen(CRTC *c,int address) {
     c->pen = address;c->isPen = true;
 }
 
-void CRTCScan(CRTC *c,int row) {
-    const int from = c->shape.start + row * c->shape.columns;
-    for (int i = 0;i < c->shape.columns;i++) if ((from + i) % c->step == 0) _Pen(c,(from + i) & ADDRESS_MASK);
+/**
+ * @brief      What the beam has gone over since the last time. All the lines of a row send the same addresses, so only the last two of
+ *             each row matter.
+ */
+void KEEPINRAM(CRTCScan)(CRTC *c,int64_t now,bool isOn) {
+    const CRTCSHAPE *s = &c->shape;
+    const int width = s->width * CRTC_CHARACTER;
+    const int64_t from = c->scanned;
+    c->scanned = now;
+    if (!isOn || now <= from || now <= c->frame) return;
+    int line = (from < c->frame) ? 0 : (int)((from - c->frame) / width);
+    int last = (int)((now - c->frame) / width);
+    if (last >= _Shown(c)) last = _Shown(c) - 1;
+    for (;line <= last;line++) {
+        const int64_t start = c->frame + (int64_t)line * width;
+        const int row = line / s->lines,end = row * s->lines + s->lines - 1;
+        const int first = (from > start) ? (int)((from - start + CRTC_CHARACTER - 1) / CRTC_CHARACTER) : 0;
+        int until = (now - start < width) ? (int)((now - start + CRTC_CHARACTER - 1) / CRTC_CHARACTER) : s->columns;
+        if (until > s->columns) until = s->columns;
+        const int address = s->start + row * s->columns,step = c->step;
+        int i = address + first;
+        for (i += (step - i % step) % step;i < address + until;i += step) _Pen(c,i & ADDRESS_MASK);
+        if (line + 1 < end - 1 && line + 1 < last - 1) line = ((end < last) ? end : last) - 2;
+    }
 }
 
 /**

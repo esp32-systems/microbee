@@ -28,7 +28,8 @@
 //      byte of the disk, the sync. A port that brings something nearer stops the slice.
 //
 //      The keyboard has no port. The addresses that the 6545 sends out for the picture choose keys as well, and one that is down is
-//      its light pen. So the keys are looked at with each row of the picture, unless port 0B says not to.
+//      its light pen, unless port 0B says not to. So the keys are looked at with each row of the picture, and whenever the Z80 asks, or
+//      changes port 0B.
 //
 
 #include <stdio.h>
@@ -218,6 +219,11 @@ static void KEEPINRAM(_DiskWrite)(int reg,uint8_t data) {
     z80.stop = true;                                                                // Its next byte may be before this slice's end.
 }
 
+/**
+ * @brief      The keyboard, up to now. The ROMs turn 0B on and off all the time, and some do it in step with the picture.
+ */
+static void KEEPINRAM(_ScanKeys)(int64_t now) { CRTCScan(&bee.crtc,now,!bee.p0B && KEYIsAny()); }
+
 static int64_t _Seconds(void) {
     if (date >= 0) return date + base / BEEClock();
     const time_t t = time(NULL);
@@ -253,8 +259,8 @@ static uint8_t KEEPINRAM(_In)(uint16_t port) {
         case 0x0A:  if (bee.model == MODEL_16K || !(bee.has & HAS_ROM_PORTS)) break; // So is which half of NET.
                     bee.netBank = (port >> 8) & 1;_Map();
                     return bee.netBank;
-        case 0x0C:  return CRTCStatus(&bee.crtc,BEENow());
-        case 0x0D:  return CRTCRead(&bee.crtc,BEENow());
+        case 0x0C:  _ScanKeys(BEENow());return CRTCStatus(&bee.crtc,BEENow());
+        case 0x0D:  _ScanKeys(BEENow());return CRTCRead(&bee.crtc,BEENow());
         case 0x18: case 0x19: case 0x1A: case 0x1B:
                     if (!(bee.has & HAS_NEW_KEYS)) break;
                     { const uint8_t key = KEYReadNew();_SetLines(false);return key; }
@@ -285,7 +291,8 @@ static void KEEPINRAM(_Out)(uint16_t port,uint8_t data) {
                     bee.p08 = data & 0x4E;_MapVideo();return;
         case 0x0A:  if (bee.model == MODEL_16K || !(bee.has & HAS_ROM_PORTS)) return;
                     bee.p0A = data & (BEE_PAKS - 1);_Map();return;
-        case 0x0B:  bee.p0B = data & 1;_MapVideo();return;
+        case 0x0B:  _ScanKeys(BEENow());
+                    bee.p0B = data & 1;_MapVideo();return;
         case 0x0C:  CRTCChoose(&bee.crtc,data);return;
         case 0x0D:  CRTCWrite(&bee.crtc,data,BEENow());
                     if (bee.crtc.chosen == 12) _ChooseLetters();
@@ -392,8 +399,9 @@ void BEEPressReset(void) {
 }
 
 void BEEReset(void) {
-    DSKSave();
+    DSKSave();BATSave();
     MODLoad(nextModel);
+    BATLoad();
     memset(bee.ram,0,BEE_RAM);
     memset(bee.screen,0,BEE_VIDEO * 3);
     memset(bee.pcg,0,(1 + BEE_PCG_BANKS) * BEE_PCG);
@@ -470,15 +478,17 @@ void KEEPINRAM(BEERunFrame)(bool draw) {
     #endif
     const uint64_t before = z80.totalCycles;
     static int64_t end = 0;                                                         // Of the last one
+    _ScanKeys(base);
     CRTCNewFrame(&bee.crtc,(end > base || base - end > 10000) ? base : end);
     const CRTCSHAPE *s = &bee.crtc.shape;
     frameCount++;
-    KEYUpdate();DSKUpdate();PRNUpdate();TAPFrame();
+    bee.crtc.scanned = bee.crtc.frame;
+    KEYUpdate();DSKUpdate();PRNUpdate();BATUpdate();TAPFrame();
     if (bee.has & HAS_CLOCK) RTCRun(&bee.rtc,_Microseconds(base),_Seconds());
     if (KEYHasNew()) _SetLines(false);
     for (int row = 0;row < s->rows;row++) {
         _RunToLine(row * s->lines);
-        if (!bee.p0B && KEYIsAny()) CRTCScan(&bee.crtc,row);
+        _ScanKeys(base);
         if (draw) VIDSendRow(row,frameCount);
     }
     _RunToLine(s->height);

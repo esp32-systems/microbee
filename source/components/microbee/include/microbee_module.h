@@ -170,3 +170,7 @@ bool PRGIsProgram(const char *name);
 void PRNWrite(uint8_t data);
 void PRNUpdate(void);                                                               // Each frame : saves it, when it is quiet
 void PRNSave(void);
+
+void BATLoad(void);                                                                 // The clock's memory, for this model
+void BATUpdate(void);                                                               // Each frame : saves it, if it has changed
+void BATSave(void);

@@ -203,7 +203,7 @@ int MAINPROGRAM(void) {
         if (enough) break;
         COMUpdate();
     }
-    TAPSave();DSKSave();PRNSave();
+    TAPSave();DSKSave();PRNSave();BATSave();
     if (samples != NULL) fclose(samples);
     if (pictureFile != NULL && !_SavePicture()) return 1;
     if (textFile != NULL && !_SaveText()) return 1;

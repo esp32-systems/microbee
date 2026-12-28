@@ -26,7 +26,14 @@ enum { C_ANY = 0x80,C_PERIODIC = 0x40,C_ALARM = 0x20,C_UPDATE = 0x10 };
 
 #define DAY_SECONDS     (86400)
 
-void RTCReset(RTC *r) { r->reg[REG_B] &= ~(B_PERIODIC | B_ALARM | B_UPDATE);r->reg[REG_C] = 0;r->reg[REG_D] = 0x80; }
+/**
+ * @brief      The first time (when register D is still 0) it has 24 hours, as a machine that has been used would.
+ */
+void RTCReset(RTC *r) {
+    if (r->reg[REG_D] == 0 && r->reg[REG_B] == 0) r->reg[REG_B] = B_24;
+    r->reg[REG_B] &= ~(B_PERIODIC | B_ALARM | B_UPDATE);
+    r->reg[REG_C] = 0;r->reg[REG_D] = 0x80;
+}
 void RTCChoose(RTC *r,uint8_t reg) { r->chosen = reg % RTC_REGISTERS; }
 
 static int64_t _DaysTo(int year,int month,int day) {                                // From 1970
