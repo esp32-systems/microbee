@@ -234,6 +234,7 @@ static void _Bit(int bit) {
 
 /**
  * @brief      Port B's output has been written. Each half of a wave is long or short, and enough of the same kind are a bit.
+ *             The first half after a pause can't be told from it, so what is left at the end of some of the same kind may be a bit too.
  */
 void KEEPINRAM(TAPWrite)(bool level,int64_t now) {
     if (level == wasLevel) return;
@@ -244,8 +245,8 @@ void KEEPINRAM(TAPWrite)(bool level,int64_t now) {
     quiet = 0;
     if (half > _Microseconds(700)) { shorts = longs = 0;bits = -1;return; }
     const int waves = recording.isFast ? 1 : 4;                                     // of 1200Hz
-    if (half > _Microseconds(312)) { shorts = 0;if (++longs == waves * 2) { longs = 0;_Bit(0); } }
-    else { longs = 0;if (++shorts == waves * 4) { shorts = 0;_Bit(1); } }
+    if (half > _Microseconds(312)) { if (shorts >= waves * 2) _Bit(1);shorts = 0;if (++longs == waves * 2) { longs = 0;_Bit(0); } }
+    else { if (longs >= waves) _Bit(0);longs = 0;if (++shorts == waves * 4) { shorts = 0;_Bit(1); } }
 }
 
 void TAPSave(void) {
