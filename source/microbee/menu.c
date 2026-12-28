@@ -217,7 +217,7 @@ static int _Compare(const void *a,const void *b) {
 }
 
 static bool _IsWanted(const char *name) {
-    static const char *kinds[3][9] = { { "dsk","img",NULL },{ "tap","wav",NULL },{ "dsk","img","tap","wav","mwb","bee","com","bin",NULL } };
+    static const char *kinds[3][9] = { { "dsk","img",NULL },{ "tap",NULL },{ "dsk","img","tap","mwb","bee","com","bin",NULL } };
     const char *type = strrchr(name,'.');
     const char **t = kinds[(browsingFor == TAPE) ? 1 : (browsingFor == PROGRAM) ? 2 : 0];
     for (;type != NULL && *t != NULL;t++) if (strcasecmp(type + 1,*t) == 0) return true;

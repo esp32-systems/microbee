@@ -28,6 +28,8 @@
 #define CTRL            (0x11)                                                      // Either
 #define READY_FRAMES    (100)                                                       // BASIC has started by now,
 #define QUIET_FRAMES    (100)                                                       // or the disk is quiet, as CP/M has
+#define TAPE_FRAMES     (50)
+#define BUSY_FRAMES     (10)                                                        // A disk stops for less than this
 #define MOST_PROGRAM    (4 * 1024 * 1024)
 #define PAUSE_CODE      ('\x01')                                                    // In what is typed
 
@@ -97,7 +99,7 @@ void INPStartTape(void) {
 
 bool INPStart(const char *name,const uint8_t *data,int size) {
     const char *type = strrchr(name,'.');
-    if (type != NULL && (strcasecmp(type,".tap") == 0 || strcasecmp(type,".wav") == 0)) {
+    if (type != NULL && strcasecmp(type,".tap") == 0) {
         if (!TAPInsertData(name,data,size)) return false;
         INPStartTape();
         return true;
@@ -127,16 +129,19 @@ bool INPStartFile(const char *name) {
 }
 
 /**
- * @brief      Type up to the next pause.
+ * @brief      Type up to the next pause, or the end of a line : it may use a tape or a disk, which has to finish first.
  */
 static void _Type(void) {
-    char *end = strchr(toType,PAUSE_CODE);
-    if (end == toType) { memmove(toType,toType + 1,strlen(toType));wait = 50;return; }
-    if (end != NULL) *end = '\0';
+    char *end = toType;
+    if (*end == PAUSE_CODE) { memmove(toType,toType + 1,strlen(toType));wait = 50;return; }
+    while (*end != '\0' && *end != PAUSE_CODE && *end != '\n') end++;
+    if (*end == '\n') { end++;wait = (TAPWhere()[0] != '\0') ? TAPE_FRAMES : 0; }        // (LOAD doesn't listen at once.)
+    const char was = *end;
+    *end = '\0';
     KEYType(toType);
-    if (end == NULL) { free(toType);toType = NULL;return; }
-    *end = PAUSE_CODE;
+    *end = was;
     memmove(toType,end,strlen(end) + 1);
+    if (was == '\0') { free(toType);toType = NULL; }
 }
 
 void INPFrame(void) {
@@ -147,7 +152,7 @@ void INPFrame(void) {
         free(program);program = NULL;
         return;
     }
-    if (frames < typeAt || KEYIsTyping() || TAPIsMoving()) return;
+    if (frames < typeAt || KEYIsTyping() || TAPIsMoving() || quiet < BUSY_FRAMES) return;
     if (wait > 0) { wait--;return; }
     if (toType != NULL) _Type();
 }
