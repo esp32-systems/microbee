@@ -91,6 +91,7 @@ static uint64_t keys = 0;                                                       
 static bool isDown[N_CODES],wasDown[N_CODES];                                       // and on the 256TC's
 static uint8_t queue[QUEUE];
 static int waiting = 0;
+static uint8_t latest = 0;
 
 // *******************************************************************************************
 //
@@ -248,7 +249,7 @@ void KEYUpdate(void) {
 }
 
 void KEYReset(void) {
-    keys = 0;waiting = 0;
+    keys = 0;waiting = 0;latest = 0;
     memset(wasDown,0,sizeof(wasDown));
 }
 
@@ -262,8 +263,10 @@ bool KEEPINRAM(KEYIsAny)(void) { return keys != 0; }
 bool KEEPINRAM(KEYSeen)(uint16_t address) { return (keys >> ((address >> 4) & 63)) & 1; }
 bool KEEPINRAM(KEYHasNew)(void) { return waiting != 0; }
 
+/**
+ * @brief      The port keeps the last code when there are no more. The 256TC's self test reads it 256 times, and looks at what is left.
+ */
 uint8_t KEYReadNew(void) {
-    const uint8_t code = queue[0];
-    if (waiting > 0) { waiting--;memmove(queue,queue + 1,QUEUE - 1); }
-    return code;
+    if (waiting > 0) { latest = queue[0];waiting--;memmove(queue,queue + 1,QUEUE - 1); }
+    return latest;
 }
