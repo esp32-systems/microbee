@@ -1,8 +1,8 @@
 # Changes
 
-Nothing has been released yet.
+Version 1.0 is the first release.
 
-## 29th December 2026
+## 29th December 2026 : version 1.0
 
 - The crashes in HoneySoft Arcade Games Vol 1 are from a damaged image, and MAME has them too. The emulator wasn't changed. `limits.md` has the games.
 - `source/scripts/honeysoft.py` says if a HoneySoft disk is damaged like that.
