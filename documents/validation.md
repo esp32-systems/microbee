@@ -1,6 +1,6 @@
 # What it was checked with
 
-All on the PC, on 28th and 29th December 2026, by looking at pictures of the screen. On the board, the owner has started it, and found that the keyboard works and that HoneySoft Arcade 1's games crash. That is the disk : see below. **Nothing else is known of the board.** What is tested by itself is in `development/tests.md`.
+All on the PC, on 28th and 29th December 2026, by looking at pictures of the screen. On the board, the owner has started it, and found that the keyboard works and that HoneySoft Arcade 1's games crash. That is the disk : see below. On 29th December all nine models started there at full speed, and so did Arcade Games 1, HoneySoft Arcade 3, ChickenMan's Games and Alan's Adventures 2. Robot Man got into its maze. The owner then tried the games there, and okayed it. **The sound hasn't been measured there.** What is tested by itself is in `development/tests.md`.
 
 ## The models
 

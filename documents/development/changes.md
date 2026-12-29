@@ -8,6 +8,7 @@ Nothing has been released yet.
 - `source/scripts/honeysoft.py` says if a HoneySoft disk is damaged like that.
 - Two more tests : a disk with two sizes of sector, and that script.
 - Most of the games were played, not only started : `validation.md`.
+- On the board, all nine models start at full speed. The owner tried the games there, and okayed it.
 
 ## 28th December 2026
 
