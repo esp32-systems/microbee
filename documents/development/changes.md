@@ -2,6 +2,10 @@
 
 Version 1.0 is the first release.
 
+## Since version 1.0
+
+- **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
+
 ## 29th December 2026 : version 1.0
 
 - The crashes in HoneySoft Arcade Games Vol 1 are from a damaged image, and MAME has them too. The emulator wasn't changed. `limits.md` has the games.
