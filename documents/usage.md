@@ -1,35 +1,48 @@
 # Using it
 
-It is a MicroBee Model 4, III or I, with four disk drives and a cassette recorder. It needs ROMs : see `roms.md`.
+It is a MicroBee, with four disk drives and a cassette recorder. It needs ROMs : see `roms.md`.
+
+## The models
+
+| `-model` | | It starts with |
+| --- | --- | --- |
+| `16k` | 16K Standard, the first. It has 32K of memory here. No colour | BASIC 5.10 |
+| `32k` | 32K IC | BASIC 5.22e, in colour |
+| `pc85` | PC85 | A menu : B is BASIC |
+| `pc85b` | PC85, a later one, with other programs in its ROMs | A menu |
+| `ppc85` | Premium PC85, with better graphics | A menu |
+| `64k` | 64K, with disks. Also called the 56K | A disk |
+| `128k` | 128K Standard. **The one for the games disks** | A disk |
+| `128p` | 128K Premium | A menu, or the disk in drive A |
+| `256tc` | 256TC, with a keyboard of its own | A menu, or the disk in drive A |
+
+It is a 32K IC unless you choose another. Those without disks can't use them : when a disk is started from the menu, or with `-load`, it changes to one that can.
 
 ## On a PC
 
 ```
 make -C source/microbee emulator
-build/microbee -load game.cas
+build/microbee -load game.dsk
 ```
 
 It needs a C compiler, CMake and SDL3. `build/microbee --help` lists the options.
 
 | | |
 | --- | --- |
-| `-load <file>` | A disk, a tape (`.cas`) or a program (`.cmd`) from the PC. It is started too |
-| `-0` `-1` `-2` `-3` `<path>` | A disk in that drive, on the storage |
+| `-load <file>` | A disk (`.dsk`, `.img`), a tape (`.tap`) or a program (`.mwb`, `.bee`, `.com`, `.bin`) from the PC. It is started too |
+| `-0` `-1` `-2` `-3` `<path>` | A disk in drive A, B, C or D, on the storage |
 | `-tape <path>` | A tape, on the storage |
-| `-model <name>` | `4` (as it is without this), `3` or `1` |
-| `-basic <name>` | The Model I's : `level2`, `later` or `level1` |
-| `-memory <k>` | 128 or 64. For the III and I, 48, 32 or 16. Without it, the most |
-| `-lower` | The Model I has small letters |
-| `-graphics` | The Model 4 has its graphics board |
+| `-model <name>` | See above |
+| `-monitor <name>` | `colour`, `green`, `amber` or `white` |
+| `-date <seconds>` | Where the clock starts, in seconds since 1970 |
 | `-real` | Disks and tapes take as long as they did |
-| `-ask` | The ROM's questions aren't answered for you |
 | `-turbo` | The Z80 as fast as it will go |
 | `-speed <n>` | Times real speed, 1 to 16. 0 is flat out |
-| `-type <text>` | Type it when it has started. `\n` is ENTER |
+| `-type <text>` | Type it when it has started. `\n` is RETURN, `\e` is ESC, and `\p` waits a second |
+| `-typeat <n>` | Type it at that frame |
 | `-frames <n>` | Run for so long, then close, with any of the next four |
-| `-screenshot` `-text` `-dump` `-samples` `<file>` | Save the picture, the characters on the screen, the 128K of memory, or the sound |
+| `-screenshot` `-text` `-dump` `-samples` `<file>` | Save the picture, the characters on the screen, the memory, or the sound |
 | `-debug` | Start in the debugger |
-| `-uart` | The serial port is TCP port 6511 |
 | `-storage <dir>` `-headless` `-control [port]` | Where the "SD card" is, no window, and `control.py` |
 
 ## Keys
@@ -38,62 +51,59 @@ Letters, digits and signs are the ones on the PC's keys, but for those over the 
 
 | | |
 | --- | --- |
-| Escape | BREAK |
-| Home, \ | CLEAR |
-| Backspace, left | The left arrow, which deletes |
-| Tab, right | The right arrow |
-| Ctrl | CTRL on the Model 4. SHIFT and the down arrow on the others, which is the same |
-| Caps Lock | CAPS on the Model 4. SHIFT and 0 on the others |
-| F1 to F3 | The Model 4's |
-| `[` | `@` |
+| Escape | ESC |
+| End, Pause | BREAK |
+| Home | LINE FEED |
+| Backspace, Delete | BACKSPACE, DEL |
+| Caps Lock | LOCK |
+| `` ` `` | `@` |
+| `#` | `^`, and `~` with Shift |
+| The arrows | CTRL with E, S, D or X, which is what CP/M programs use. The 256TC has real ones |
+| F1 to F12 | The 256TC's |
 | Print Screen | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo |
 | Ctrl-Escape | Restart, as if it was turned off and on |
 
-On the Model I, SHIFT makes small letters, though they are only seen if it has them. The first Model Is didn't.
+BASIC starts with small letters. SHIFT makes capitals.
 
-A gamepad is an Alpha joystick, which many games can use.
-
-## Starting it
-
-A real one with disk drives waits for a disk unless BREAK is held, then asks `Cass?` (how fast tapes are : L or H) and `Memory Size?`. With no disk in drive 0, this is all done for you, and BASIC says READY. "Answer the ROM" in the menu turns that off. With a disk in drive 0, it starts the disk.
-
-## Tapes
-
-"Restart, and load it" does it all, and passes over any disk that is in drive 0. By hand :
-
-| | |
-| --- | --- |
-| `CLOAD` then `RUN` | A BASIC program |
-| `SYSTEM`, its name, then `/` | Machine code |
-| `CSAVE "A"` | Save one. Level I has no name |
-
-- **Tapes are 500 or 1500 baud** on the Models 4 and III. "Restart, and load it" knows which. By hand, answer `Cass?` with L for 500, or use `POKE 16913,0`. `POKE 16913,1` is 1500. All of the Model I's are 500, and Level I's are 250.
-- What is saved goes at the end of the tape, so nothing is lost. With no tape in, it makes a new one : `tape1.cas`, and so on (on the board, in `/microbee`).
-- "Rewind it" goes back to the start. `CLOAD` loads whatever is next.
+A gamepad is a joystick on the parallel port, for games that have one. Its button is also the space bar.
 
 ## Disks
 
-`.dsk` files of the kinds called JV1, JV3 and DMK can be used, whatever their names. What is written is saved about a second after the last of it.
+`.dsk` files (CPCEMU's kind, plain or extended) and `.img` files of 400K and 800K can be used. What is written is saved about a second after the last of it.
 
-"(make an empty one here)", for a drive in the menu, makes a disk that a DOS has to format. It has room for 80 tracks and two sides, and one of 40 fits too.
+- **Most of the games disks are for the `128k`.** The 256TC starts some, but they look for the old keyboard, so nothing can be typed. `limits.md` says more.
+- "(make an empty one here)", for a drive in the menu, makes an empty disk that CP/M can use at once. 384K of it is free.
+- A disk with CP/M on it starts by itself.
 
-**A DOS is needed to use disks**, as the ROM can only start one. There is none here : see `roms.md`.
+## Tapes
+
+`.tap` files, of the kind that start `TAP_DGOS_MBEE`. "Restart, and load it" does it all. By hand :
+
+| | |
+| --- | --- |
+| `LOAD` or `LOAD "NAME"`, then `RUN` | A BASIC program |
+| `SAVE "NAME"` | Save one, at 300 baud |
+| `SAVEF "NAME"` | The same, at 1200 |
+
+What is saved goes at the end of the tape. With no tape in, choose "(make an empty one here)" for the tape in the menu first.
 
 ## The menu
 
-It chooses the model, disks, tape, speeds, the screen's colour and the volume. The model, BASIC and memory change at the next restart. What you choose is kept in `microbee.cfg`, which on the board is in `/microbee` on the SD card.
+It chooses the model, disks, tape, speeds, the monitor and the volume. The model changes at the next restart. What you choose is kept in `microbee.cfg`, which on the board is in `/microbee` on the SD card.
 
-- **Reset button** : the orange one. Memory is kept.
-- **Start a /CMD program** : one that needs no DOS.
-- **Disks and tapes** : "Fast" runs everything flat out while something loads. So the clock gains then.
-- **Z80** : "Turbo" gives the processor all the time there is. The picture and the clock stay as they were. Tapes are read at the usual speed.
-- **Graphics board (4)** : 640 x 240 dots, for programs that use Tandy's.
+- **Reset button** : a BASIC program is kept.
+- **Start a disk, tape or program** : choose a file, and it does the rest.
+- **Disks and tapes** : "Fast" runs everything flat out while something loads.
+- **Z80** : "Turbo" gives the processor all the time there is. The picture stays as it was.
+- **Monitor** : colour, or a green, amber or white screen. The 16K is always one colour : amber, unless you choose another.
 
-## The printer and the serial port
+## The printer and the clock
 
-What is printed is added to `printer.txt` on the storage (on the board, in `/microbee`). The serial port is the board's UEXT connector.
+What is printed is added to `printer.txt` on the storage (on the board, in `/microbee`). In BASIC, `OUTL#1` sends `LPRINT` and `LLIST` there.
+
+The 128K models and the 256TC have a clock with a battery. It starts at the PC's time, and what is kept in its memory is in `clock-128k.rtc`, and so on, on the storage.
 
 ## The debugger
 
@@ -104,7 +114,7 @@ What is printed is added to `printer.txt` on the storage (on the board, in `/mic
 | F7, F8 | One instruction, or over a call |
 | F9 | A breakpoint at the top line, or none |
 | F2 | Back to where it is |
-| F3, then F4 and F6 | The memory is a page of the RAM (16K), and the one before or after |
+| F3, then F4 and F6 | The memory is a page of the RAM, and the one before or after |
 | F1 | The reset button |
 | 0-9, A-F | The code's address. With Shift, the memory's |
 | Up, Down | The memory, a screenful back or on |
@@ -112,10 +122,12 @@ What is printed is added to `printer.txt` on the storage (on the board, in `/mic
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, and reads and changes memory. `control.md` has it all.
 
 ```
-control.py shot   save the display, as shot.png
+control.py start game.dsk   send it, and start it
+control.py type 'list\n'    type
+control.py shot             save the display, as shot.png
 ```
 
 ## The launcher

@@ -4,14 +4,9 @@
 
 | Source | What was taken from it |
 | --- | --- |
-| Tandy's Model 4 Technical Reference Manual (1985) | Ports, maps, the picture, timing |
-| <https://microbee.com/main-internal-ports-and-i-o.htm> | The Model I's and III's ports |
-| <https://www.classiccmp.org/cpmarchives/microbee/mirrors/www.discover-net.net/~dmkeil/microbee/trstech.htm> | JV1, JV3 and DMK files, and ports |
-| The notes of `microbee-cassette`, by Lawrence Kesteloot | How tapes are written |
+| MAME's MicroBee driver, by its authors, and its floppy list | Ports, maps, clocks, colours, keys, tapes. `hardware.md` marks these M |
 | The ROMs | What they expect. Parts were disassembled |
-| MAME 0.289 | It was run, to compare a picture, and to load two tapes |
-
-The graphics board's ports are from general knowledge, as the manual that was read hasn't got them.
+| The games disks | The joystick, the clock, and how `.img` files are arranged |
 
 What the ROMs are is in `../roms.md`. They are not free to publish, and aren't in the repository.
 
@@ -19,12 +14,11 @@ What the ROMs are is in `../roms.md`. They are not free to publish, and aren't i
 
 | | From | |
 | --- | --- | --- |
-| `common` `display` `usb` `hid` `keyboard` `sound` `storage` `roms` `network`, `control.py` | `/aux/systems/components` | As it is |
-| `runtime`, `environment` | `genesis`, and `file.c` from `neo6502` | Names changed |
-| `z80`, `control`, the menu, settings and `testdisplay` | `sam-coupe` | The commands and items are the MicroBee's |
-| `wd1793` | `dragon-beta` | The WD1771, and a drive with no disk in it |
+| `common` `display` `usb` `hid` `keyboard` `sound` `storage` `roms` `network`, `control.py` | `/aux/systems/components` | As it is, but `roms` can list more that are missing |
+| `runtime`, `environment`, `z80`, `wd1793`, `testdisplay` | `trs-80` | Names changed |
+| `control`, the menu, settings, and `microbee_run.c` | `trs-80` | The commands and items are the MicroBee's |
 
-`microbee` is new, but for its queues for sound and drawing, and `microbee_run.c`, which are from `sam-coupe`.
+`microbee`, `crtc6545`, `z80pio` and `mc146818` are new.
 
 ## Code by others
 

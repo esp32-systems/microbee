@@ -1,25 +1,40 @@
 # The plan
 
-The MicroBee Models 4, III and I, for the Olimex ESP32-P4-PC, Linux and Windows, by `/aux/systems/common/reference.md`.
+The MicroBee, for the Olimex ESP32-P4-PC, Linux and Windows, by `/aux/systems/common/reference.md`.
 
-**Started on 27th December 2026.** A box is ticked the moment that part is done.
+**Started on 28th December 2026.** A box is ticked the moment that part is done.
 
-- [x] The framework from `sam-coupe`, the library from `components`, the Z80, and the WD1793 from `dragon-beta`.
-- [x] Memory, ports, interrupts, the picture and the keyboard. The ROMs of all three models start, and BASIC runs.
-- [x] Tapes, at 250, 500 and 1500 baud, and `/CMD` programs.
-- [x] Disks : JV1, JV3 and DMK, read, written and formatted.
-- [x] The menu, settings, sound, turbo, the graphics board, the serial port and the printer.
-- [x] It compiles for the board.
+## The models, and why
+
+The ROMs that were here decided it. The simplest that starts BASIC was first, then one with disks, then better pictures.
+
+- [x] 32K IC and 16K Standard : BASIC with nothing else.
+- [x] PC85, both versions : more ROMs, and a self test to check the rest by.
+- [x] 128K Standard : CP/M, and the games disks.
+- [x] 64K : it needed only a ROM. There is no real disk to try it with.
+- [x] Premium PC85 and 128K Premium : the attribute memory, and more characters.
+- [x] 256TC : its keyboard, and 256K.
+
+## The parts
+
+- [x] The framework from `trs-80`, with the Z80 and the WD1793.
+- [x] The 6545, the Z80 PIO and the clock chip.
+- [x] Memory, ports, the picture, the keyboard and sound.
+- [x] Disks : `.dsk` and `.img`, read and written.
+- [x] Tapes, and programs.
+- [x] The menu, settings, turbo, the debugger, the joystick and the printer.
+- [x] `control.py`.
 - [x] Tests that run by themselves.
 - [x] The documents.
-- [x] On the board
+- [x] It compiles for the board.
+- [ ] On the board.
+- [ ] GitHub, if the owner wants it.
 
 ## Put off till later
 
 | | |
 | --- | --- |
-| LDOS and LS-DOS | Their owner lets them be given away : `../roms.md`. The owner is to say if they are to be fetched, and then the disks are tried with them |
-| The Model 4P | Its ROM is there, but it has to load the Model III's from a disk. So it needs LS-DOS |
-| The Z80 waiting for the picture's memory | Up to 3 T-states for each use of it |
-| WAV files of tapes | `.cas` is enough to start with |
-| A hard disk | |
+| The Teleterm | Its ROMs are here |
+| The serial port | Nothing here needs it, but for terminals |
+| A hard disk | There is no image of one |
+| WAV files of tapes | `.tap` is enough to start with |

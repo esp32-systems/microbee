@@ -1,6 +1,6 @@
-# MicroBee Models 4, III and I
+# MicroBee
 
-An emulator for the Olimex ESP32-P4-PC board and the PC. It is Tandy's MicroBee Model 4, Model III or Model I, with four disk drives and a cassette recorder.
+An emulator for the Olimex ESP32-P4-PC board and the PC. It is Applied Technology's MicroBee, an Australian computer of the 1980s with a Z80 : nine models, from the 16K one to the 256TC, with four disk drives and a cassette recorder.
 
 | | |
 | --- | --- |

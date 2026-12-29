@@ -1,33 +1,43 @@
-# What was tried
+# What it was checked with
 
-27th and 28th December 2026. What is below was on the PC. **On the board its owner tried it, and passed it.** Two faults that they found, in starting a tape from the menu and in programs on the Model I with no DOS, were put right first.
+All on the PC, on 28th December 2026, by looking at pictures of the screen. **It hasn't been run on the board.** What is tested by itself is in `development/tests.md`.
 
-## Programs by others
-
-There are only a few, all on the PC but where it says.
+## The models
 
 | | |
 | --- | --- |
-| LDOS 5.3.1, Models I and III | It starts, and `DIR` works. On the III, BASIC runs a program |
-| LS-DOS 6.3.1, Model 4 | It starts, `DIR` works, and BASIC saves a program and loads it back. It starts on the board too |
-| Space Invaders (TechPrototyper), made into a tape | Its title, on all three |
-| Trek14 (voidware), a tape | Its first page, on the Models I and III. The other pages weren't tried |
-| Apshai18 (voidware), a tape, which isn't finished | Its map, on all three, and on the board on the Model I. The arrows move it |
+| 16K Standard | BASIC 5.10 : typing, programs, tapes |
+| 32K IC | BASIC 5.22e : the same, colours, the printer, the reset button. `PLAY` 1, 5, 10 and 13 are 220, 277, 370 and 440Hz |
+| PC85 | The menu, BASIC, Wordbee, Telcom, the calculator, the monitor, setting it up. **Its self test passes** : ROMs, memory, picture and colours. The keyboard's was left out, and the serial and cassette ones need plugs |
+| PC85, later | The menu, BASIC, Wordbee, the database, graphics, spreadsheet, and Viatel |
+| Premium PC85 | The menu, BASIC, Wordbee, the database, graphics, spreadsheet, Videotex, Telcom, the calculator |
+| 64K | Only a test disk made here |
+| 128K Standard | CP/M 2.20, disk BASIC 6.23e, and all the disks below |
+| 128K Premium | The menu, the monitor, the self test (as the PC85's), CP/M, disk BASIC, ChickenMan's Quads and Gendom, and the first screens of HoneySoft Arcade 3, Adventures 3 and the Colour Sampler |
+| 256TC | The menu, the clock, the monitor, **every key in its own keyboard test**, and the self test, but for the serial port. The games disks draw their first screens, but nothing can be typed |
 
-## By its own tests, and typing
+## Disks, on the 128K Standard
+
+"Starts" means that its first screen was right, and no more.
 
 | | |
 | --- | --- |
-| BASIC | On the Models 4 and III, and the Model I with both Level IIs and Level I : `PRINT 6*7` is 42, and the pictures were looked at |
-| Characters | All 256 on the Models 4, III and I, reverse, the other set, 80 x 24 and wide ones, by eye. The Model 4's 64 x 16 is the same as MAME 0.289's |
-| The graphics board | A curve, from BASIC, by eye. Nothing made for it was tried |
-| Tapes | Saved and loaded on every model, at 1500, 500 and 250 baud, and a machine code one. Two that were saved here, a Model 4's at 1500 and a Model I's at 500, load in MAME |
-| Disks | A program that formats a track, writes a sector and reads it, on each model, in both densities, on DMK and JV3 files, and one that writes to a JV1. The files were then read by the test, by its own rules. Disks made by the test start |
-| Memory | All of the Model 4's maps, and its second 64K |
-| Interrupts | The clock is 30 a second on the Models 4 and III, 60 on the 4 at 4MHz, and 40 on the I |
-| Sound | The pitch of a loop, on the Models 4 and I, is what its T-states make it. Nobody has listened |
-| The serial port | Five characters each way, from BASIC, by TCP. Not its interrupts |
-| The printer | `LPRINT` |
-| The menu, settings, debugger and `control.py` | By hand |
+| CP/M | `DIR`, `STAT`, BASIC. What is saved is there after a restart. A new disk from the menu works |
+| Arcade Games 1 | 48 of its 52 entries start. Survivor was played, with the joystick. Space Invaders II, Space Lanes and Depth Charge don't, as their files on this disk have been renamed, with `-` for `/` : with the names put right, they do. Ladder doesn't, as part of it is missing from the disk's directory |
+| ChickenMan's Games | All 7 start |
+| HoneySoft Arcade 1 | Target, Destroyer and Hustle start. Robot Man, Scrambler, Viper and Eureka don't : track 10 of this image has part of another file in it |
+| HoneySoft Arcade 3 | All 7 start, and their instructions |
+| HoneySoft Adventures 3 | All 4 start |
+| Colour Sampler | 1 to 8 work. 9 wasn't tried |
+| Adventure Games 1 | All 26 start |
+| Alan's Adventures 2, 3 and 4 | The menus. On 2, Zork I was played for two moves, and Zork II and Sorcerer start. On 4, The Hitchhiker's Guide, the Grotnik adventure and The Treasure of Elgon start. **The other games weren't tried** |
+| Gamma v1.1 | It is for another machine, with a 68000. Version 1.2 is only 5K long |
 
-Not tried : a joystick, the Windows version, and turbo beyond BASIC and a tape.
+## The rest
+
+- Tapes : saved at 300 and 1200 baud on the 16K and 32K, and loaded again, by hand and by "Restart, and load it".
+- Programs : `.bee`, `.com` and `.bin` ones made here. A `.mwb` hasn't been tried.
+- The menu, choosing files, changing the model, and the settings after a restart. All four monitors.
+- The debugger : code, registers, single steps, and going on.
+- Loading CP/M took 1.2 seconds with "Fast", and 12.1 with "Real".
+- Turbo : a loop that took more than 1200 frames had ended before 700.

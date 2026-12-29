@@ -17,7 +17,7 @@ They are at the bottom of the run's page, under "Actions", and are kept for 90 d
 1. On the PC, look at the picture each of these leaves. The first should say 42, and the second should be a game :
 
 ```
-build/microbee -headless -speed 0 -frames 900 -type 'PRINT 6*7\n' -screenshot 1.ppm
+build/microbee -headless -speed 0 -model 32k -frames 700 -type 'print 6*7\n' -screenshot 1.ppm
 build/microbee -load game.dsk -headless -speed 0 -frames 2000 -screenshot 2.ppm
 ```
 

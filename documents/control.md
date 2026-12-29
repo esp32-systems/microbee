@@ -31,15 +31,16 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | Command | What it does |
 | --- | --- |
 | `rewind` | put the tape back to its start |
-| `program <name>` | load a /CMD file that is on the storage, and start it |
 | `disk [drive] [name \| -]` | what is in the drives (0 1 2 3 tape), or change it |
 | `eject [drive]` | take a disk out |
+| `start <file>` | start a file that is on the storage |
+| `try <local>` | copy a file from the PC to the storage, and start it |
 
 ## The machine
 
 | Command | What it does |
 | --- | --- |
-| `reset [4 \| 3 \| 1 \| 1later \| 1level1]` | turn it off and on, perhaps as another model |
+| `reset [16k \| 32k \| pc85 \| pc85b \| ppc85 \| 64k \| 128k \| 128p \| 256tc]` | turn it off and on, perhaps as another model |
 | `pause` | stop it |
 | `resume` | and let it go on |
 | `run <frames>` | run that many frames (in decimal), then pause |
@@ -47,6 +48,8 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `speed [n]` | show or set the speed : 1-16 times, 0 flat out |
 | `bench [seconds]` | run flat out for a time (default 10) : its speed |
 | `cores [seconds] [speed]` | what each core is doing (default : 10 seconds, real speed) |
+| `screen` | print what is on the screen, as text |
+| `ports` | print the model, ports 08 0A 0B 1C 50, and the 6545's registers |
 | `turbo [0 \| 1]` | the CPU faster than the real one |
 | `sound` | what was played in the last 10ms |
 | `network` | its state, and its address |
@@ -75,5 +78,7 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | Command | What it does |
 | --- | --- |
 | `shot [local]` | save the display, as a PNG file (default shot.png), or a .ppm |
+
+Old words that still work : `play` (try), `program` (start), `text` (screen).
 
 A script can use it too : `import control`, `link = control.Link("tcp:localhost:6565")`, then `control.Run(link,[ "type","hello\n" ])`.

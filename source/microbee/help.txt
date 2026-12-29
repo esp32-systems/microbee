@@ -1,21 +1,20 @@
 Options :
-  -load <file>     a disk, a tape (.cas) or a program (/CMD) from the PC, and start it
-  -0 -1 -2 -3 <path>  a disk on the storage, in that drive
+  -load <file>     a disk (.dsk .img), a tape (.tap) or a program (.mwb .bee .com .bin) from the PC, and start it
+  -0 -1 -2 -3 <path>  a disk on the storage, in drive A, B, C or D
   -tape <path>     a tape on the storage
-  -model <name>    4, 3 or 1
-  -basic <name>    the Model I's : level2, later or level1
-  -memory <k>      128 or 64 ; or 48, 32 or 16 for the III and I
-  -lower           the Model I has small letters
-  -graphics        the Model 4 has its graphics board
+  -model <name>    16k, 32k, pc85, pc85b, ppc85, 64k, 128k, 128p or 256tc
+  -monitor <name>  colour, green, amber or white
+  -date <seconds>  the clock starts at this time, in seconds since 1970
   -real            disks and tapes take as long as they did
-  -ask             the ROM's questions aren't answered for you
   -turbo           the Z80 as fast as it will go
   -speed <n>       run at n times the speed, 1-16 ; 0 is flat out
   -frames <n>      run for n frames, then close
   -screenshot <f>  save the display (a PPM file) when it closes
-  -dump <f>        save the 128K of RAM when it closes
+  -dump <f>        save the RAM when it closes
   -text <f>        save the characters on the screen when it closes
   -samples <f>     save the sound : 16 bit samples, two channels, 48000Hz
-  -type <text>     type this once it is ready : \n is ENTER
+  -type <text>     type this once it is ready : \n is RETURN, \e is ESC, \p waits a second
+  -typeat <n>      type it at this frame, not when it seems ready
+  -debug           start in the debugger
 
 Print Screen is the menu, and Scroll Lock the debugger. Ctrl-Escape restarts it. Ctrl-F12 is turbo.

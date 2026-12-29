@@ -51,19 +51,15 @@ There is nothing to install: the emulator runs from its own folder.
 1. Unpack the Windows download into a folder, such as `C:\microbee`. Keep `microbee.exe` and `SDL3.dll` together.
 2. In that folder, create a folder called `roms`, and inside that a folder called `microbee`.
 3. Copy the ROM files into it.
-4. Double-click `microbee.exe`. BASIC starts, and says READY.
+4. Double-click `microbee.exe`. BASIC starts, or a menu does.
 
 If the window lists ROMs instead, those files are missing or have the wrong names. Check them against `roms.md`.
 
 ### Loading a program
 
-Copy your disks (`.dsk`, `.dmk`), tapes (`.cas`) or programs (`.cmd`) into the same folder as `microbee.exe`. Press Print Screen to open the menu.
+Copy your disks (`.dsk`, `.img`), tapes (`.tap`) or programs (`.mwb`, `.bee`, `.com`, `.bin`) into the same folder as `microbee.exe`. Press Print Screen to open the menu, choose "Start a disk, tape or program", then choose it.
 
-- For a disk, choose "Drive 0", choose the disk, then choose "Restart".
-- For a tape, choose "Tape", choose the tape, then choose "Restart, and load it".
-- For a program, choose "Start a /CMD program", then choose it.
-
-Disks are made for one model. If one doesn't start, try the others, with "Model" in the menu, then "Restart".
+Most games disks are for the 128K. If one doesn't start, try the others, with "Model" in the menu, then "Restart".
 
 ## Installing it on Linux
 
