@@ -51,7 +51,9 @@ Models with ROMs have them all again 16 higher.
 
 **The PIO's port B** : bit 0 tape in, 1 tape out (on the 256TC, a key is waiting), 2 to 5 the serial port, 6 the speaker, 7 the picture's sync on models with ROMs. (M)
 
-**Port A** is the printer, or a joystick : bit 0 up, 1 down, 2 left, 3 right, 7 fire, each 0 when it is on. (S : from Survivor's code, then by playing it)
+**Port A** is the printer, or a joystick : bit 0 up, 1 down, 2 left, 3 right, 7 fire, each 0 when it is on. (S : from Survivor's code, then by playing it). With no joystick it reads `FF`. MAME gives 0 there, so Baboon behaves differently in it.
+
+**HoneySoft's disks** have 40 tracks on one side : 10 sectors of 512 on the first five, then 5 of 1024. They have their own loader, and no directory. (S : from the images)
 
 ## The picture
 

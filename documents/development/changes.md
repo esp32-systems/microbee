@@ -2,6 +2,13 @@
 
 Nothing has been released yet.
 
+## 29th December 2026
+
+- The crashes in HoneySoft Arcade Games Vol 1 are from a damaged image, and MAME has them too. The emulator wasn't changed. `limits.md` has the games.
+- `source/scripts/honeysoft.py` says if a HoneySoft disk is damaged like that.
+- Two more tests : a disk with two sizes of sector, and that script.
+- Most of the games were played, not only started : `validation.md`.
+
 ## 28th December 2026
 
 The first that works : nine models, disks, tapes, sound, the joystick, the printer and the clock.

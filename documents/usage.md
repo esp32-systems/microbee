@@ -74,6 +74,8 @@ A gamepad is a joystick on the parallel port, for games that have one. Its butto
 `.dsk` files (CPCEMU's kind, plain or extended) and `.img` files of 400K and 800K can be used. What is written is saved about a second after the last of it.
 
 - **Most of the games disks are for the `128k`.** The 256TC starts some, but they look for the old keyboard, so nothing can be typed. `limits.md` says more.
+- HoneySoft's Baboon asks for K, for the keyboard, at its title. Hold it down until the picture changes. Without it the game waits for a joystick.
+- Frogger, on Arcade Games 1, is played with the arrow keys, and its Robotman, Scrambler, Viper and Eureka are the ones to use : those on HoneySoft's own disk are damaged.
 - "(make an empty one here)", for a drive in the menu, makes an empty disk that CP/M can use at once. 384K of it is free.
 - A disk with CP/M on it starts by itself.
 

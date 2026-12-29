@@ -9,6 +9,8 @@
 
 ## Disks that don't start
 
+- **Four games on the HoneySoft Arcade Games Vol 1 disk here crash : Robot Man, Scrambler, Viper and Eureka with the keyboard.** The image is damaged. Somebody copied a CP/M program, `CP.COM`, to the disk, and it went over the games on tracks 10 and 14. That is why Robot Man's high scores say `cp: internal inconsistency`. What was there can't be got back from this file. **Arcade Games 1 has good copies of all four.** `python3 source/scripts/honeysoft.py game.dsk` says if a HoneySoft disk has been damaged like this.
+- On Arcade Games 1, Hoards of the Deep Realm and King Tut haven't been got past their titles.
 - **The 64K has only been started with a disk that was made to test it.** It says `System unreadable` with all the real ones that were tried, which are for the 128K.
 - **The 128K Premium and the 256TC don't start the "PJB" disks** : Alan's Adventures, Adventure Games 1 and Arcade Games 1. The disk asks for its second side in one of two ways, by looking at a byte that the ROM leaves in memory. Version 2.03 of the ROM leaves a 0 there, but only knows the other way. With `bn56.rom` or `bn54.bin` in place of `bn60.rom` they start. It isn't known if a real one did the same.
 - **On the 256TC, nothing can be typed in the games disks here.** They look at the old keyboard, which it hasn't got. Use the 128K.

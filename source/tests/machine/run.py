@@ -17,7 +17,7 @@
 # *******************************************************************************************
 # *******************************************************************************************
 
-import os,subprocess,sys,tempfile
+import os,random,subprocess,sys,tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROGRAM = os.path.join(HERE,"..","..","..","build","microbee")
@@ -164,6 +164,40 @@ for model in ("64k","128k","128p","256tc"):
         at = 512 + 4 * 512
         if after[at:at + len(boot)] != boot: raise AssertionError("sector 5 has " + after[at:at + 16].hex())
         if after[:at] != disk[:at] or after[at + 512:] != disk[at + 512:]: raise AssertionError("something else has changed")
+
+HONEY_SMALL = 5                                                                     # HoneySoft's have 10 sectors of 512 on this many tracks, then 5 of 1024
+HONEY_LENGTH = 256 + 5 * 1024                                                       # In the file, of either kind
+def HoneySoft(boot):
+    at = 256 + HONEY_SMALL * HONEY_LENGTH
+    return Disk(boot,2,40,1)[:at] + Disk(b"",3,40,1)[at:]
+
+@Test("two sizes of sector")                                                        # All of a track of the large ones
+def _(directory):
+    m = Machine(directory,"128k")
+    track = 10
+    data = random.Random(track).randbytes(5 * 1024)
+    read = bytes([ 0xF3,0x3E,8,0xD3,0x48,0x3E,track,0xD3,0x47,0x3E,0x10,0xD3,0x44,6,20,0x10,0xFE, # Go to the track
+                   0xDB,0x48,0x17,0x30,0xFB,0xDB,0x44,0x21,0,0x40,0x16,1,           # Then to 4000, from sector 1
+                   0x7A,0xD3,0x46,0x3E,0x80,0xD3,0x44,6,20,0x10,0xFE,               # Read one
+                   0xDB,0x48,0x17,0x30,0xFB,0xDB,0x44,0xE6,2,0x28,6,0xDB,0x47,0x77,0x23,0x18,0xEF,
+                   0x14,0x7A,0xFE,6,0x20,0xDE ])
+    disk = HoneySoft(read + Code(BOOT + len(read)))
+    at = 256 + track * HONEY_LENGTH + 256
+    Write(m.Path("a.dsk"),disk[:at] + data + disk[at + len(data):])
+    Expect(m.Run(900,"-0","/a.dsk","-dump",m.Path("ram.bin")),TEXT.decode())
+    if data not in Read(m.Path("ram.bin")): raise AssertionError("track {0} wasn't read as it is in the file".format(track))
+
+@Test("damaged disk")                                                               # honeysoft.py finds a file that CP/M has put there
+def _(directory):
+    path = os.path.join(directory,"a.dsk")
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","scripts","honeysoft.py")
+    disk = HoneySoft(b"")
+    at = 256 + 2 * HONEY_LENGTH + 256
+    entry = b"\0CP      COM\0\0\0\x20" + bytes([ 0x14,0x1E ]).ljust(16,b"\0")
+    for data,code,text in ((disk,0,"nothing has been written"),(disk[:at] + entry + disk[at + 32:],1,"CP.COM was written over it on track 10 and 14")):
+        Write(path,data)
+        done = subprocess.run([ sys.executable,script,path ],stdout = subprocess.PIPE,text = True)
+        if done.returncode != code or text not in done.stdout: raise AssertionError(done.stdout)
 
 # *******************************************************************************************
 #

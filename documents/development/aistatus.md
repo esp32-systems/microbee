@@ -1,6 +1,6 @@
 # Where it has got to
 
-**It works on the PC. It compiles for the board, but has never been run there** (28th December 2026). It is a local git repository, and isn't on GitHub.
+**It works on the PC. The owner has run it on the board** (by 29th December 2026) : the keyboard works, but games on HoneySoft Arcade Games Vol 1 crashed. That was a damaged disk image, not the emulator, and `../limits.md` says which games. **The owner will test it on the board again.** It is a local git repository, and isn't on GitHub.
 
 For whoever picks this up. Read it first, then `plans.md`, and `../todo.md` for what is left.
 
