@@ -91,7 +91,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/microbee",&info) >= 0 && info.isDirectory) strcpy(directory,"/microbee");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/microbee",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/microbee");
 }
 
 static void _Open(void);

@@ -93,7 +93,7 @@ What is saved goes at the end of the tape. With no tape in, choose "(make an emp
 
 ## The menu
 
-It chooses the model, disks, tape, speeds, the monitor and the volume. The model changes at the next restart. What you choose is kept in `microbee.cfg`, which on the board is in `/microbee` on the SD card.
+It chooses the model, disks, tape, speeds, the monitor and the volume. The model changes at the next restart. What you choose is kept in `microbee.cfg`, which on the board is in `/software/microbee` on the SD card.
 
 - **Reset button** : a BASIC program is kept.
 - **Start a disk, tape or program** : choose a file, and it does the rest.
@@ -103,7 +103,7 @@ It chooses the model, disks, tape, speeds, the monitor and the volume. The model
 
 ## The printer and the clock
 
-What is printed is added to `printer.txt` on the storage (on the board, in `/microbee`). In BASIC, `OUTL#1` sends `LPRINT` and `LLIST` there.
+What is printed is added to `printer.txt` on the storage (on the board, in `/software/microbee`). In BASIC, `OUTL#1` sends `LPRINT` and `LLIST` there.
 
 The 128K models and the 256TC have a clock with a battery. It starts at the PC's time, and what is kept in its memory is in `clock-128k.rtc`, and so on, on the storage.
 

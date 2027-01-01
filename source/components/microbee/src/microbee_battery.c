@@ -24,7 +24,7 @@
 #ifdef RUNTIME
 #define DIRECTORY       ""
 #else
-#define DIRECTORY       "/microbee"
+#define DIRECTORY       "/software/microbee"
 #endif
 
 static uint8_t saved[SIZE],last[SIZE];

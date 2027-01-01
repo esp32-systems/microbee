@@ -21,7 +21,7 @@
 #ifdef RUNTIME
 #define FILE_NAME       "/printer.txt"
 #else
-#define FILE_NAME       "/microbee/printer.txt"
+#define FILE_NAME       "/software/microbee/printer.txt"
 #endif
 
 static uint8_t buffer[4096];
