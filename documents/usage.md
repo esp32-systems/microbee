@@ -62,7 +62,7 @@ Letters, digits and signs are the ones on the PC's keys, but for those over the 
 | `#` | `^`, and `~` with Shift |
 | The arrows | CTRL with E, S, D or X, which is what CP/M programs use. The 256TC has real ones |
 | F1 to F12 | The 256TC's |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo |
 | Ctrl-Escape | Restart, as if it was turned off and on |
@@ -126,7 +126,7 @@ The 128K models and the 256TC have a clock with a battery. It starts at the PC's
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, and reads and changes memory. `control.md` has it all.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts programs, presses keys, takes pictures, and reads and changes memory. `control.md` has it all.
 
 ```
 control.py start game.dsk   send it, and start it
