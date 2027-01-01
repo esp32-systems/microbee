@@ -395,4 +395,4 @@ void DSKUpdate(void) {
 }
 void DSKSave(void) { for (int i = 0;i < BEE_DRIVES;i++) _Save(i); }
 
-void DSKReset(void) { DSKSave();FDCReset(&bee.fdc); }
+void DSKReset(void) { DSKSave();bee.fdc.isFM = true;FDCReset(&bee.fdc); }
