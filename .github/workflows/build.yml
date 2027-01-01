@@ -59,7 +59,7 @@ jobs:
       - name: Build
         run: CMAKE_PREFIX_PATH="$HOME/sdl" make -C source/microbee emulator
       - name: Test the parts that need no ROMs
-        run: for t in wd1793 crtc6545 z80pio mc146818; do make -C source/components/$t/test test || exit 1; done
+        run: make -C source/shared/parts/wd1793/test test && for t in crtc6545 z80pio mc146818; do make -C source/components/$t/test test || exit 1; done
       - name: Put it together
         run: |
           mkdir -p out && cp build/microbee LICENSE NOTICE documents/*.md out/
