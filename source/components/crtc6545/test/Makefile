@@ -14,7 +14,7 @@ test: build/crtc6545test
 
 build/crtc6545test: crtc6545test.c $(wildcard ../src/*.[ch] ../include/*.h)
 	mkdir -p build
-	$(CC) -O2 -Wall -Werror -DRUNTIME -I../include -I../src -I../../common/include -o $@ crtc6545test.c ../src/crtc6545.c
+	$(CC) -O2 -Wall -Werror -DRUNTIME -I../include -I../src -I../../../shared/systems/common/include -o $@ crtc6545test.c ../src/crtc6545.c
 
 clean:
 	rm -rf build

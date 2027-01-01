@@ -14,7 +14,7 @@ test: build/mc146818test
 
 build/mc146818test: mc146818test.c $(wildcard ../src/*.[ch] ../include/*.h)
 	mkdir -p build
-	$(CC) -O2 -Wall -Werror -DRUNTIME -I../include -I../src -I../../common/include -o $@ mc146818test.c ../src/mc146818.c
+	$(CC) -O2 -Wall -Werror -DRUNTIME -I../include -I../src -I../../../shared/systems/common/include -o $@ mc146818test.c ../src/mc146818.c
 
 clean:
 	rm -rf build
